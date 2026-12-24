@@ -2,7 +2,36 @@
 
 Module làm Spotify hiển thị **giao diện Premium** (nhãn xanh `Spotify Premium` trong Hồ sơ) và chặn quảng cáo/upsell phía client.
 
-## Bản mới nhất: v2.0 (không cần token/license)
+## Bản mới nhất: v2.1 (không cần token/license) — có patch nhãn Premium trong Hồ sơ
+
+v2.1 = v2.0 + script `spotify-pam-view-v21.js` sửa protobuf các endpoint `pam-view-service`:
+- `GET /pam-view-service/v1/GetPremiumPlanRow` → `plan_name = "Spotify Premium"`, `color_code = "#1ED760"`, `plan_identifier = "premium"`
+- `POST .../GetYourPremiumBadge` → `name = "Spotify Premium"`, `version = 2`, `color_code = "#1ED760"`
+- `POST .../GetPlanOverview` → đổi tên gói, bỏ CTA mua gói, đặt trạng thái subscription
+
+Đây là các endpoint Spotify 9.1.x dùng để vẽ dòng **"Gói Premium của bạn | Spotify Premium"** trong Hồ sơ / ngăn kéo tài khoản; trước đây chỉ patch `account attributes` nên app vẫn hiển thị `Spotify Free`.
+
+**Cài v2.1:**
+
+```
+https://raw.githubusercontent.com/tdzinz/Spotify-Premium-UI-Shadowrocket/main/Spotify-Premium-v2.1.module
+```
+
+```
+shadowrocket://install?module=https://raw.githubusercontent.com/tdzinz/Spotify-Premium-UI-Shadowrocket/main/Spotify-Premium-v2.1.module
+```
+
+Conf:
+
+```
+https://raw.githubusercontent.com/tdzinz/Spotify-Premium-UI-Shadowrocket/main/Spotify-Premium-v2.1.conf
+```
+
+Sau khi cài: tắt hẳn Spotify → **đăng xuất rồi đăng nhập lại** (hoặc xoá app cài lại) để app lấy lại plan row/badge mới, vì Spotify cache `pam-view-service` và product state.
+
+---
+
+## Bản v2.0 (không cần token/license)
 
 Đây là bản đầy đủ, gộp toàn bộ logic của module `Spotify Premium v1.1` (bản có token trên `locket-studio-gold.vercel.app`), **đã bỏ hoàn toàn phần kiểm tra license/token**, scripts được host trực tiếp trên GitHub raw.
 
